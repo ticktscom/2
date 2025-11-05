@@ -1,0 +1,76 @@
+:root{
+  --bg:#fff;
+  --fg:#111;
+  font-family: "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html,body,#app{height:100%}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+#app{
+  position:relative;
+  height:100vh;
+  width:100vw;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#fff;
+}
+
+/* background image fills but preserves aspect; non-interactive */
+#bgImage{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  user-select:none;
+  pointer-events:none;
+}
+
+/* video sits above image and matches size */
+#player{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  background:transparent;
+  display:block;
+  /* start hidden visually but present in DOM */
+  visibility:visible;
+}
+
+/* small hint text */
+#hint{
+  position:fixed;
+  left:16px;
+  bottom:16px;
+  background:rgba(255,255,255,0.85);
+  color:var(--fg);
+  padding:8px 12px;
+  border-radius:8px;
+  font-size:14px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+  pointer-events:none;
+}
+
+#clickImage{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  object-fit:cover; visibility:hidden;
+  pointer-events:none;
+}
+
+/* keep things simple on small screens */
+@media (max-width:600px){
+  #hint{left:12px;right:12px;text-align:center}
+}
